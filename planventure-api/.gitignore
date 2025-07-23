@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+api-venv/
+ENV/
+
+# Flask
+instance/
+.webassets-cache
+
+# Database
+*.db
+*.sqlite3
+
+# Test files
+test_*.py
+*_test.py
+tests/
+
+# Environment variables
+.env
+
+# Development tools
+bruno_installer.exe
+check_*.py
+simple_check.py
+robust_init_db.py
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
