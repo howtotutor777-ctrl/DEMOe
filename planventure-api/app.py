@@ -2,6 +2,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from dotenv import load_dotenv
+from datetime import timedelta
 import os
 
 from database import init_db
@@ -21,12 +22,43 @@ app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY', 'jwt-secret-key')
 CORS(app, origins=os.getenv('CORS_ORIGINS', 'http://localhost:3000').split(','))
 jwt = JWTManager(app)
 
+# JWT Configuration
+app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(hours=1)
+app.config['JWT_REFRESH_TOKEN_EXPIRES'] = timedelta(days=30)
+
+# JWT Error Handlers
+@jwt.expired_token_loader
+def expired_token_callback(jwt_header, jwt_payload):
+    return jsonify({
+        'error': 'token_expired',
+        'message': 'The token has expired'
+    }), 401
+
+@jwt.invalid_token_loader
+def invalid_token_callback(error):
+    print(f"Invalid token error: {error}")  # Debug log
+    return jsonify({
+        'error': 'invalid_token',
+        'message': f'Invalid token: {str(error)}'
+    }), 401
+
+@jwt.unauthorized_loader
+def missing_token_callback(error):
+    return jsonify({
+        'error': 'authorization_required',
+        'message': 'Request does not contain an access token'
+    }), 401
+
 # Initialize database
 init_db(app)
 
 # Import models after db initialization
 from models.user import User
 from models.trip import Trip
+
+# Import and register blueprints
+from auth_routes import auth_bp
+app.register_blueprint(auth_bp)
 
 # Note: Database tables are created by init_db() function
 
