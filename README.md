@@ -6,6 +6,7 @@
 
 You can find next steps in the README on the `api-start` branch.
 
+ (https://www.youtube.com/watch?v=CJUbQ1QiBUY)
 
 ## Build with Me + GitHub Copilot 🚀
 
